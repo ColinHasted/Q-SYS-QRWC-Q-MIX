@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { ScaleKnobComponent } from '../shared/scale-knob/scale-knob.component';
 import { QrwcMixerComponent } from '../../../qrwc/components/qrwc-mixer-component';
 import { MIXER_PROFILE } from '../mixer-profile';
@@ -9,6 +9,7 @@ import { ChannelProcessingService } from '../services/channel-processing.service
   standalone: true,
   imports: [ScaleKnobComponent],
   templateUrl: './mixer-aux-master.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./mixer-aux-master.component.scss']
 })
 export class MixerAuxMasterComponent {

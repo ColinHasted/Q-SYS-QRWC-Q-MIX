@@ -1,10 +1,11 @@
-import { Component, computed, ElementRef, input, output, ViewChild } from '@angular/core';
+import { Component, computed, ElementRef, input, output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-fader',
   standalone: true,
   imports: [],
   templateUrl: './fader.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./fader.component.scss']
 })
 export class FaderComponent {

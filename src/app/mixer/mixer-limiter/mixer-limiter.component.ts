@@ -1,4 +1,4 @@
-import { Component, input, output, ViewChild, ElementRef, AfterViewInit, effect } from '@angular/core';
+import { Component, input, output, ViewChild, ElementRef, AfterViewInit, effect, ChangeDetectionStrategy } from '@angular/core';
 import { GaugeKnobComponent } from '../shared/gauge-knob/gauge-knob.component';
 
 @Component({
@@ -6,6 +6,7 @@ import { GaugeKnobComponent } from '../shared/gauge-knob/gauge-knob.component';
   standalone: true,
   imports: [GaugeKnobComponent],
   templateUrl: './mixer-limiter.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./mixer-limiter.component.scss']
 })
 export class MixerLimiterComponent implements AfterViewInit {

@@ -1,4 +1,4 @@
-import { Component, input, AfterViewInit, ViewChild, ElementRef, effect } from '@angular/core';
+import { Component, input, AfterViewInit, ViewChild, ElementRef, effect, ChangeDetectionStrategy } from '@angular/core';
 import { ParametricEQBand, ParametricEQResponseCalculator } from '../../../../qrwc/components/helpers/parametric-eq-response-calculator';
 import { EQBand, FilterType, QrwcParametricEqualizerComponent } from '../../../../qrwc/components/qrwc-parametric-equalizer-component';
 import { Chart, LogarithmicScale, registerables } from 'chart.js';
@@ -43,6 +43,7 @@ function remapQRWCEqBands(eqBands: EQBand[]): ParametricEQBand[] {
   standalone: true,
   imports: [],
   templateUrl: './mixer-equalizer-response.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./mixer-equalizer-response.component.scss']
 })
 export class MixerEqualizerResponseComponent implements AfterViewInit {

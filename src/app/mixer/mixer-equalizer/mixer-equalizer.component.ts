@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, linkedSignal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, ChangeDetectionStrategy } from '@angular/core';
 import { GaugeKnobComponent } from '../shared/gauge-knob/gauge-knob.component';
 import { MixerEqualizerResponseComponent } from './mixer-equalizer-response/mixer-equalizer-response.component';
 import { ChannelProcessingService } from '../services/channel-processing.service';
@@ -13,6 +13,7 @@ import { MIXER_PROFILE } from '../mixer-profile';
   standalone: true,
   imports: [GaugeKnobComponent, MixerEqualizerResponseComponent],
   templateUrl: './mixer-equalizer.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./mixer-equalizer.component.scss']
 })
 export class MixerEqualizerComponent {

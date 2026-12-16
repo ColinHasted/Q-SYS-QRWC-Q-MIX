@@ -1,7 +1,7 @@
 # Q-Mix Surface
 
 A browser-based mixing console UI for [Q-SYS](https://www.qsys.com/) audio cores. Built with
-Angular 21 and the [`@q-sys/qrwc`](https://www.npmjs.com/package/@q-sys/qrwc) WebSocket client,
+Angular 22 and the [`@q-sys/qrwc`](https://www.npmjs.com/package/@q-sys/qrwc) WebSocket client,
 it presents a familiar physical-style mixer surface — faders, channel processing strip, aux sends,
 cue bus — wired live to named components inside a Q-SYS design.
 
@@ -35,7 +35,7 @@ The default profile is a **16-channel surface** with:
                            │
     ┌──────────────────────▼───────────────────────────────────┐
     │  QrwcAngularService — singleton WebSocket connection,    │
-    │  reconnect/backoff, components signal                    │
+    │  design reload, components signal                        │
     └──────────────────────┬───────────────────────────────────┘
                            │ ws://CORE_IP/qrc-public-api/v0
                            ▼
@@ -60,17 +60,35 @@ falls back to defaults.
 
 ## Getting started
 
-Prerequisites: Node 20+ and a reachable Q-SYS core (real or Designer-emulated).
+Prerequisites: Node 22.22.3+, 24.15+ or 26+, and a reachable Q-SYS core (real or
+Designer-emulated).
 
     npm install
+    cp src/environments/environment.example.ts src/environments/environment.ts
+
+Set your core's address and access key in `environment.ts`, then start the dev server:
+
     npm start
 
 The dev server runs at <http://localhost:4200>.
 
 ### Pointing at a core
 
-The default core IP is set in `src/app/app.ts` (`coreIpAddress`). You can override it at runtime
-with query parameters:
+Connection settings live in `src/environments/environment.ts`. That file is git-ignored, so your
+address and key stay on your machine:
+
+| Setting | Purpose |
+| --- | --- |
+| `qsys.host` | Core IP or hostname. Uses `ws://` unless you include `wss://`, which needs a certificate the browser trusts |
+| `qsys.apiKey` | QRC access key. Leave empty if the core has no access control |
+
+> **The access key is not secret from users of the app.** It is compiled into the JavaScript
+> bundle, so anyone who can load the built app can read it. Over `ws://` it also crosses the
+> network unencrypted. Host the app on a trusted network only, and don't publish `dist/`.
+
+You can override the address and polling interval at runtime with query parameters. The access key
+is only sent to the host set in `environment.ts`, so `?host=` works for other cores only if they
+have no access control:
 
 | Param | Purpose | Example |
 | --- | --- | --- |
@@ -109,9 +127,10 @@ the cores can reach.
           mixer-profile.ts     MixerProfile interface + DEFAULT_MIXER_PROFILE
         scss/                  design tokens, mixins, shared panel styles
       qrwc/
-        qrwc-angular-service.ts   connection, reconnect, components signal
+        qrwc-angular-service.ts   connection, design reload, components signal
         qrwc-control-binding.ts   reactive wrapper around a single Q-SYS control
         components/               one wrapper per Q-SYS named component type
+      environments/            local core address and access key (git-ignored)
     designer/                  matching .qsys design files
 
 ## Useful npm scripts

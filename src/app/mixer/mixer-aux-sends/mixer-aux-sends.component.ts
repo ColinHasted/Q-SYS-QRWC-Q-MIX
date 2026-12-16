@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { GaugeKnobComponent } from '../shared/gauge-knob/gauge-knob.component';
 import { QrwcMixerComponent } from '../../../qrwc/components/qrwc-mixer-component';
 import { MIXER_PROFILE } from '../mixer-profile';
@@ -8,6 +8,7 @@ import { MIXER_PROFILE } from '../mixer-profile';
   standalone: true,
   imports: [GaugeKnobComponent],
   templateUrl: './mixer-aux-sends.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./mixer-aux-sends.component.scss']
 })
 export class MixerAuxSendsComponent {

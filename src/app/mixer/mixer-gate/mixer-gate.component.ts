@@ -1,4 +1,4 @@
-import { Component, input, output, ViewChild, ElementRef, AfterViewInit, effect, computed, inject, Signal } from '@angular/core';
+import { Component, input, output, ViewChild, ElementRef, AfterViewInit, effect, computed, inject, Signal, ChangeDetectionStrategy } from '@angular/core';
 import { GaugeKnobComponent } from '../shared/gauge-knob/gauge-knob.component';
 import { ChannelProcessingService } from '../services/channel-processing.service';
 import { QrwcGateComponent } from '../../../qrwc/components/qrwc-gate-component';
@@ -8,6 +8,7 @@ import { QrwcGateComponent } from '../../../qrwc/components/qrwc-gate-component'
   standalone: true,
   imports: [GaugeKnobComponent],
   templateUrl: './mixer-gate.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./mixer-gate.component.scss']
 })
 export class MixerGateComponent implements AfterViewInit {
