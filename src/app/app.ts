@@ -1,6 +1,7 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MixerComponent } from './mixer/mixer.component';
 import { QrwcAngularService } from './../qrwc/qrwc-angular-service';
+import { environment } from '../environments/environment';
 
 @Component({
   selector: 'app-root',
@@ -10,24 +11,28 @@ import { QrwcAngularService } from './../qrwc/qrwc-angular-service';
   styleUrl: './app.scss'
 })
 export class App {
-  // Change this to your Core's IP address if different
-  // Or use the `host` query parameter in the URL to override it
-  readonly coreIpAddress = '192.168.1.220';
-
   readonly qrwcService = inject(QrwcAngularService);
 
   async ngOnInit(): Promise<void> {
     try {
       const entries = this.getQueryParameters();
       const pollVal = entries['poll'];
-      const coreIP = String(entries['host'] ?? this.coreIpAddress);
+      // The Core address and access key are set in src/environments/environment.ts
+      // Use the `host` query parameter in the URL to override the address
+      const { host: defaultHost, apiKey } = environment.qsys;
+      const host = String(entries['host'] ?? defaultHost);
 
       const pollingInterval =
         typeof pollVal === 'number'
           ? pollVal
           : parseInt(String(pollVal ?? ''), 10) || 200;
 
-      await this.qrwcService.connect(coreIP, pollingInterval);
+      await this.qrwcService.connect({
+        host,
+        // Never send the key to another host, or a crafted ?host= link could steal it
+        apiKey: host === defaultHost ? apiKey : undefined,
+        pollingInterval,
+      });
       console.log('QRWC connected at app startup');
     } catch (err) {
       console.error('Failed to connect QRWC on startup:', err);
