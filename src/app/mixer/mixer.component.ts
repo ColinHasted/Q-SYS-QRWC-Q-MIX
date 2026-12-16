@@ -1,4 +1,4 @@
-import { Component, signal, untracked, ViewEncapsulation, inject, effect } from '@angular/core';
+import { Component, signal, untracked, ViewEncapsulation, inject, effect, ChangeDetectionStrategy } from '@angular/core';
 import { MixerInputComponent } from './mixer-input/mixer-input.component';
 import { MixerHpfComponent } from './mixer-hpf/mixer-hpf.component';
 import { MixerGateComponent } from './mixer-gate/mixer-gate.component';
@@ -33,6 +33,7 @@ import { MIXER_PROFILE } from './mixer-profile';
   ],
   templateUrl: './mixer.component.html',
   styleUrls: ['./mixer.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   encapsulation: ViewEncapsulation.None
 })
 export class MixerComponent {

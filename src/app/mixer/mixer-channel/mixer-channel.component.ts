@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, output } from '@angular/core';
+import { Component, computed, inject, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { PanKnobComponent } from '../shared/pan-knob/pan-knob.component';
 import { FaderComponent } from '../shared/fader/fader.component';
 import { QrwcMixerComponent } from '../../../qrwc/components/qrwc-mixer-component';
@@ -10,6 +10,7 @@ import { ChannelProcessingService } from '../services/channel-processing.service
   standalone: true,
   imports: [PanKnobComponent, FaderComponent],
   templateUrl: './mixer-channel.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./mixer-channel.component.scss']
 })
 export class MixerChannelComponent {

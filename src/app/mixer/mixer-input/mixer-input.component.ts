@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { GaugeKnobComponent } from '../shared/gauge-knob/gauge-knob.component';
 import { ChannelProcessingService } from '../services/channel-processing.service';
 
@@ -7,6 +7,7 @@ import { ChannelProcessingService } from '../services/channel-processing.service
   standalone: true,
   imports: [GaugeKnobComponent],
   templateUrl: './mixer-input.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./mixer-input.component.scss']
 })
 export class MixerInputComponent {

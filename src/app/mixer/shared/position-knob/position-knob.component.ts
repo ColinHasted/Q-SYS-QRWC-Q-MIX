@@ -1,4 +1,4 @@
-import { Component, input, output, ElementRef, ViewChild, OnDestroy } from '@angular/core';
+import { Component, input, output, ElementRef, ViewChild, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 
 /**
  * A rotary knob that operates purely in 0-1 position space.
@@ -10,6 +10,7 @@ import { Component, input, output, ElementRef, ViewChild, OnDestroy } from '@ang
   standalone: true,
   imports: [],
   templateUrl: './position-knob.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./position-knob.component.scss']
 })
 export class PositionKnobComponent implements OnDestroy {

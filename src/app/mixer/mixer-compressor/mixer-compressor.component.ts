@@ -1,4 +1,4 @@
-import { Component, input, output, ViewChild, ElementRef, AfterViewInit, effect, computed, inject } from '@angular/core';
+import { Component, input, output, ViewChild, ElementRef, AfterViewInit, effect, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { GaugeKnobComponent } from '../shared/gauge-knob/gauge-knob.component';
 import { ChannelProcessingService } from '../services/channel-processing.service';
 import { QrwcCompressorComponent } from '../../../qrwc/components/qrwc-compressor-component';
@@ -8,6 +8,7 @@ import { QrwcCompressorComponent } from '../../../qrwc/components/qrwc-compresso
   standalone: true,
   imports: [GaugeKnobComponent],
   templateUrl: './mixer-compressor.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./mixer-compressor.component.scss']
 })
 export class MixerCompressorComponent implements AfterViewInit {

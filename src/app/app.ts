@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MixerComponent } from './mixer/mixer.component';
 import { QrwcAngularService } from './../qrwc/qrwc-angular-service';
 
@@ -6,6 +6,7 @@ import { QrwcAngularService } from './../qrwc/qrwc-angular-service';
   selector: 'app-root',
   imports: [MixerComponent],
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.scss'
 })
 export class App {
